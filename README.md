@@ -25,6 +25,20 @@ You probably arrived here by accident. You are welcome to read, copy, and adapt 
 | Pi | [`pi/all-models.md`](pi/all-models.md) | `~/.pi/agent/AGENTS.md` |
 | OpenCode | [`opencode/all-models.md`](opencode/all-models.md) | `~/.config/opencode/AGENTS.md` |
 
+## Install
+
+`setup.sh` installs the files for the coding agents it finds on your machine, in the directories those agents actually read, and leaves the chat clients to be pasted by hand:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/nervouna/agent-instructions/main/setup.sh | bash
+```
+
+To install for one agent only, name it with `--agent` (`claude-code`, `codex`, `opencode`, `pi`, or `antigravity`):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/nervouna/agent-instructions/main/setup.sh | bash -s -- --agent pi
+```
+
 ## How it works
 
 - Each file above is generated. Its source lives under [`src/`](src), and paragraphs used by several clients live once under [`shared/`](shared).
