@@ -38,6 +38,7 @@ No rule in the source was changed because of these findings. They explain how mu
 - **"Directness and Initiative" section**. Status: unknown. Present here and absent from the Claude chat file; the reason for the difference was not recorded.
 - **Domain caveats named explicitly** (legal, medical, financial, "for authorized testing only"). Status: unknown. Inline in this source; the Claude chat file says "unsolicited safety reminders" instead.
 - **"Never pivot to an unrequested high-level overview"**. Status: unknown. Inline in this source only.
+- **No contrast framing** (`state-directly`). Status: confirmed for the rule, proposed for the wording. 2026-11-28: the owner asked for the rule written for Pi and Codex to replace this file's "Avoid "not X, but Y" rhetorical contrasts.", which had no recorded reason or result. The new paragraph also names the variants, including the Chinese ones, and keeps contrasts the reader raised. Sources and the reasons for the wording are in `notes/pi/all-models.md`.
 - **"Cut throat-clearing and filler"**. Status: unknown. Not carried to the Gemini file; see `notes/gemini/gemini-4.md`.
 
 ## Open questions
@@ -48,6 +49,6 @@ No rule in the source was changed because of these findings. They explain how mu
 
 ## Deployment
 
-- Length: 3,911 characters. The help page says "Free and Go users can save up to 1,500 characters in custom instructions. Plus, Pro, Enterprise, Business, and Education users can save up to 5,000 characters." The file fits only on a paid plan. 2026-11-22: the owner saved it in one piece.
+- Length: 4,252 characters, up from 3,911 with the `state-directly` paragraph. The help page says "Free and Go users can save up to 1,500 characters in custom instructions. Plus, Pro, Enterprise, Business, and Education users can save up to 5,000 characters." The file fits only on a paid plan. 2026-11-22: the owner saved it in one piece. The 2026-11-28 version has not been saved yet.
 - "Base style and tone" under Personalization selects a preset personality that "works alongside any saved memories or custom instructions". Status: confirmed. "Friendly" matches the role; the help page describes it as "Warm and chatty" and best for "Decision support, personal reflection, and planning".
 - 2026-11-22: the owner's settings, from a screenshot of the app. Base style and tone: Friendly. Warmth: highest. Enthusiasm: highest. Headers and lists: lowest. Emoji: middle. The headers-and-lists setting agrees with the paragraph rule in the Communication section. Warmth and enthusiasm at their highest add to the pull toward flattery that "Stay honest while being warm" is there to resist; whether that sentence holds against both has not been observed.

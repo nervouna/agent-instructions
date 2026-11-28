@@ -33,7 +33,7 @@ Target: `~/.pi/agent/AGENTS.md`, the Pi coding agent's global context file. Writ
   - The rule leads with what to do, "State what something is or does directly", which matches the positive instructions in OpenAI's own style prompts.
   - It names the function, setting a point against an alternative nobody proposed, so that a sibling phrasing does not pass. The English and Chinese variants are listed because the owner sees the habit in both languages.
   - The exception is limited to an alternative the reader raised or is choosing between, so that a real correction or a choice between two options can still be written.
-  - The ChatGPT and Gemini files have a shorter rule, "Avoid "not X, but Y" rhetorical contrasts.", with no recorded reason or result.
+  - It replaced the shorter "Avoid "not X, but Y" rhetorical contrasts." in the ChatGPT and Gemini files on the owner's request, the same day.
 - **`AGENTS.md`, not `APPEND_SYSTEM.md`**. Status: proposed. Both would reach the model; the context file is the documented place for user instructions, and `APPEND_SYSTEM.md` files of the same name are not combined across directories.
 
 ## Deployment

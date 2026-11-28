@@ -36,6 +36,7 @@ No rule in the source was changed because of these findings. Google has no count
 - **Starts from the ChatGPT file**. Status: confirmed. The owner chose it as the starting point.
 - **No brevity instruction; asks for full reasoning instead**. Status: carried. The prompting guide says of Gemini 3: "By default, Gemini 3 models provide direct and efficient answers. If you need a more conversational or detailed response, you must explicitly request it." The guide has no Gemini 4 section, so this is unverified for Gemini 4.
 - **"Open with the answer itself", no closing offers, headings only for structured content**. Status: proposed. The owner's style preferences from the ChatGPT file, reworded without ChatGPT-specific phrasing.
+- **No contrast framing** (`state-directly`). Status: confirmed for the rule, proposed for the wording. 2026-11-28: the owner asked for the rule written for Pi and Codex to replace this file's "Avoid "not X, but Y" rhetorical contrasts.", which had no recorded reason or result. The new paragraph also names the variants, including the Chinese ones, and keeps contrasts the reader raised. Sources and the reasons for the wording are in `notes/pi/all-models.md`.
 - **"Do and Stop" rewritten**. Status: confirmed. The app refused to save the section carried over from the ChatGPT file and showed its policy guidelines. The seven paragraphs now in the file were each saved successfully as separate entries.
 
 ## Rejected by the client
@@ -49,6 +50,7 @@ The Gemini app refused to save these, each as its own entry or section:
 
 - Add each paragraph as its own entry. Google's examples are one-line entries, and no length limit is documented.
 - Entries last at most 18 months and then need to be added again.
+- 2026-11-28: the `state-directly` paragraph is a new entry, and the "Write in natural paragraphs" entry lost its contrast sentence, so that entry has to be replaced. Neither has been saved yet, so whether the app accepts them is unknown.
 
 ## Open questions
 
