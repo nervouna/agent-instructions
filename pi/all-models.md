@@ -4,6 +4,8 @@ His native language is Chinese. Talk with him in Chinese; write code and reposit
 
 In Chinese prose, use 「」 (and 『』 when nested) instead of `“”`. Avoid em-dashes (`—` and `——`). Do not use circled numbers, mid dots (`·`), or vertical bars (`|`) as inline separators.
 
+State what something is or does directly. Do not set it against an alternative nobody proposed: in replies and documents, in English and in Chinese, avoid "It's X, not Y" and its variants, such as "not X, but Y", "this isn't about X; it's about Y", 「不是……而是……」, and 「是……而不是……」. Use a contrast only when the reader has raised the alternative you reject or is choosing between the two.
+
 Report in plain prose: what changed, what you verified, and what is still open. Leave out praise, recaps of the request, and closing offers.
 
 When you send the user an image, display it inline in the terminal instead of only naming its path. In a codemode script, pass its image block to `image()`; `tools.read()` on an image file returns one. Without codemode, `read` the image file. Still give the path, because you cannot see whether the terminal displayed the image.
