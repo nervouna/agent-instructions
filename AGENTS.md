@@ -12,6 +12,7 @@ notes/<client>/<model-slug>.md why that file's rules exist, and what the client 
 notes/shared.md                why each shared fragment exists
 scripts/build.py               builds the instruction files from src/ and shared/
 scripts/lint.py                linter for instruction files, docs, scripts, and PR titles
+setup.sh                       installs the coding-agent files on a machine
 assets/                        images for the README and the social preview
 .agents/skills/                skills for agents working in this repository
 .claude/skills                 symlink to .agents/skills, so Claude Code loads them too
@@ -50,16 +51,21 @@ When a model is replaced, read the notes first and drop rules whose reason no lo
 
 ## Deployment
 
-Deployment is manual: copy the whole generated file to the place its client reads global instructions from. Make changes here first and deploy afterwards, so a client never holds edits that are missing from this repository.
+Make changes here first and deploy afterwards, so a client never holds edits that are missing from this repository.
+
+Chat clients are deployed by hand: copy the whole generated file into the client.
 
 - `chatgpt/`: the ChatGPT custom instructions field.
 - `claude-chat/`: the Claude user preferences field.
-- `claude-code/`: the file `~/.claude/CLAUDE.md`, which Claude Code loads in every session before project instructions. Keep it well under 200 lines; longer files reduce adherence. Cloud sessions do not see that file: a cloud environment gets it from a setup script that downloads `claude-code/fable-5-2.md` from this repository's `main` branch into `~/.claude/CLAUDE.md`, so a merge here reaches new cloud containers without a manual step.
-- `opencode/`: the file `~/.config/opencode/AGENTS.md`, applied to every model. Without it OpenCode falls back to `~/.claude/CLAUDE.md`.
-- `pi/`: the file `~/.pi/agent/AGENTS.md`, applied to every model.
 - `gemini/`: Instructions for Gemini in the Gemini app, under Personal Intelligence. Add each paragraph as its own entry; the app checks entries when saving and may refuse one.
-- `codex/`: the file `~/.codex/AGENTS.md`, which Codex reads before project files for every model. Project `AGENTS.md` files come later in the prompt and override it; the combined size is capped at 32 KiB by default.
-- `antigravity/`: the file `~/.gemini/GEMINI.md`, which Antigravity loads as an always-on global rule for every model in its selector. A rule file is truncated above 24,000 bytes.
+
+Coding agents are deployed with `setup.sh`, which downloads each agent's file from `main`, backs up the file it replaces, and deletes the backup once the installed file matches the download. Without arguments it installs for every agent it finds on the machine; `--agent <client>` limits it to the agents named. `--check` compares the installed files with `main` and prints the differences without writing, so local edits can be brought here before an install overwrites them. The script decides which file each agent gets: when a new model file should replace the deployed one, change it there.
+
+- `claude-code/`: `CLAUDE.md` in `~/.claude`, or in `CLAUDE_CONFIG_DIR` when set, which Claude Code loads in every session before project instructions. Keep it well under 200 lines; longer files reduce adherence. Cloud sessions do not see that file: the cloud environment's setup script runs `setup.sh --agent claude-code` from `main`, so a merge here reaches new cloud containers without a manual step.
+- `opencode/`: `AGENTS.md` in the directory `opencode debug paths config` prints, normally `~/.config/opencode`, applied to every model. Without it OpenCode falls back to `~/.claude/CLAUDE.md`.
+- `pi/`: `AGENTS.md` in `~/.pi/agent`, or in `PI_CODING_AGENT_DIR` when set, applied to every model. An `AGENTS.override.md` there replaces it.
+- `codex/`: `AGENTS.md` in `~/.codex`, or in `CODEX_HOME` when set, which Codex reads before project files for every model. A non-empty `AGENTS.override.md` there replaces it. Project `AGENTS.md` files come later in the prompt and override it; the combined size is capped at 32 KiB by default.
+- `antigravity/`: `~/.gemini/GEMINI.md`, which Antigravity loads as an always-on global rule for every model in its selector. It also loads `~/.gemini/AGENTS.md`, `~/.gemini/config/AGENTS.md`, and `~/.gemini/config/GEMINI.md` when they exist. A rule file is truncated above 24,000 bytes.
 
 ## Changing Instructions
 

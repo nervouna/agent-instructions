@@ -18,7 +18,7 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 MANAGED_PATH_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
 
 ROOT_ALLOWED_FILES = frozenset(
-    {".gitattributes", ".gitignore", "AGENTS.md", "CLAUDE.md", "LICENSE", "README.md"}
+    {".gitattributes", ".gitignore", "AGENTS.md", "CLAUDE.md", "LICENSE", "README.md", "setup.sh"}
 )
 FRAGMENT_PATH_RE = re.compile(r"^shared/[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
 SOURCE_PATH_RE = re.compile(r"^src/[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
@@ -38,6 +38,8 @@ NON_NAME_MID_DOT_RE = re.compile(
     r"(?<![\u4e00-\u9fff])[\u00b7\u30fb]|[\u00b7\u30fb](?![\u4e00-\u9fff])"
 )
 CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
+SETUP_SCRIPT = REPO_ROOT / "setup.sh"
+SETUP_SOURCE_RE = re.compile(r'"([a-z0-9-]+/[a-z0-9-]+\.md)"')
 
 
 def lint_markdown_file(path: pathlib.Path, rel_path: str) -> tuple[list[str], int, int]:
@@ -169,6 +171,15 @@ def collect_files() -> tuple[list[tuple[pathlib.Path, str]], list[tuple[pathlib.
     return managed_files, doc_files, errors
 
 
+def lint_setup_script(generated_paths: set[str]) -> list[str]:
+    script = SETUP_SCRIPT.read_text(encoding="utf-8")
+    errors: list[str] = []
+    for rel_path in SETUP_SOURCE_RE.findall(script):
+        if rel_path not in generated_paths:
+            errors.append(f"setup.sh: installs {rel_path}, which is not a generated instruction file")
+    return errors
+
+
 def lint_pr_title(title: str) -> list[str]:
     errors: list[str] = []
     if not title or not title.strip():
@@ -235,6 +246,8 @@ def main() -> int:
             errors.append(
                 f"{rel_path}: no source at src/{rel_path}; instruction files are generated, edit src/ instead"
             )
+
+    errors.extend(lint_setup_script(set(outputs)))
 
     for rel_path in outputs:
         if not (REPO_ROOT / "notes" / rel_path).is_file():

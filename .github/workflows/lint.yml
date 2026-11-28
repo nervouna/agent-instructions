@@ -20,6 +20,9 @@ jobs:
       - name: Check spelling
         uses: crate-ci/typos@v1.52.2
 
+      - name: Check the installer
+        run: shellcheck setup.sh
+
       - name: Lint instructions and PR metadata
         env:
           PR_TITLE: ${{ github.event.pull_request.title || '' }}
