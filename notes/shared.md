@@ -6,7 +6,7 @@ Why each paragraph in `shared/` exists. Status values are explained in `AGENTS.m
 
 - **`communication-language`, `communication-punctuation`**. Status: unknown. The owner's standing language and punctuation preferences; they predate these notes.
   - 2026-11-22: the punctuation rule names the forbidden characters in backticks so the linter can exempt inline code instead of whitelisting the sentence (#3).
-- **`state-directly`**. Status: confirmed for the rule, proposed for the wording. Pi and Codex. 2026-11-28: the owner reported GPT in Pi framing points as "It's ..., not ..." in documents and Chinese conversation, and asked for the rule in Codex too, which runs GPT-6.2. See `notes/pi/all-models.md` for the sources and the reasons for the wording. The ChatGPT and Gemini files keep their own shorter rule.
+- **`state-directly`**. Status: confirmed for the rule, proposed for the wording. Pi, Codex, ChatGPT, and Gemini. 2026-11-28: the owner reported GPT in Pi framing points as "It's ..., not ..." in documents and Chinese conversation, asked for the rule in Codex too, which runs GPT-6.2, and then for it to replace the shorter rule in the ChatGPT and Gemini files. See `notes/pi/all-models.md` for the sources and the reasons for the wording.
 - **`work-report`**. Status: proposed. Coding agents only. A final report should say what changed, what was verified, and what is open, because the reader has not seen the tool calls.
 
 ## Working style
