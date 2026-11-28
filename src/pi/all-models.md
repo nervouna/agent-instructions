@@ -4,7 +4,7 @@
 
 {{communication-punctuation}}
 
-State what something is or does directly. Do not set it against an alternative nobody proposed: in replies and documents, in English and in Chinese, avoid "It's X, not Y" and its variants, such as "not X, but Y", "this isn't about X; it's about Y", 「不是……而是……」, and 「是……而不是……」. Use a contrast only when the reader has raised the alternative you reject or is choosing between the two.
+{{state-directly}}
 
 {{work-report}}
 

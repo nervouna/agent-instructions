@@ -4,6 +4,8 @@
 
 {{communication-punctuation}}
 
+{{state-directly}}
+
 {{work-report}}
 
 ## Working Style
