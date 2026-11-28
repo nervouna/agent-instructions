@@ -39,6 +39,12 @@ To install for one agent only, name it with `--agent` (`claude-code`, `codex`, `
 curl -fsSL https://raw.githubusercontent.com/nervouna/agent-instructions/main/setup.sh | bash -s -- --agent pi
 ```
 
+To see which installed files differ from `main`, and how, without changing anything, add `--check`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/nervouna/agent-instructions/main/setup.sh | bash -s -- --check
+```
+
 ## How it works
 
 - Each file above is generated. Its source lives under [`src/`](src), and paragraphs used by several clients live once under [`shared/`](shared).

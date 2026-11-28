@@ -9,10 +9,11 @@ WORK_DIR=""
 
 usage() {
   cat <<'EOF'
-Usage: setup.sh [--agent NAME]...
+Usage: setup.sh [--check] [--agent NAME]...
 
 Install the global instruction file of every coding agent found on this
-machine, or only of the agents named with --agent.
+machine, or only of the agents named with --agent. With --check, compare
+the installed files with main and show the differences without writing.
 
 Agents: claude-code, codex, opencode, pi, antigravity
 EOF
@@ -165,15 +166,11 @@ restore_backup() {
   report "$agent" "failed" "$target (previous file kept at $backup)"
 }
 
-install_agent() {
+download() {
   local agent=$1
-  local source dir target downloaded backup status
-  source=$(source_file "$agent")
-  dir=$(config_dir "$agent")
-  target="$dir/$(target_name "$agent")"
-  downloaded="$WORK_DIR/$agent.md"
-
-  if ! curl -fsSL --retry 2 -o "$downloaded" "$RAW_BASE_URL/$source"; then
+  local source=$2
+  local downloaded=$3
+  if ! curl -fsSL --retry 2 --max-time 30 -o "$downloaded" "$RAW_BASE_URL/$source"; then
     report "$agent" "failed" "could not download $source"
     return 1
   fi
@@ -181,6 +178,34 @@ install_agent() {
     report "$agent" "failed" "downloaded $source is empty"
     return 1
   fi
+}
+
+check_agent() {
+  local agent=$1
+  local dir=$2
+  local target=$3
+  local downloaded=$4
+  if [ ! -e "$target" ]; then
+    report "$agent" "missing" "$target"
+    return 1
+  fi
+  if cmp -s "$downloaded" "$target"; then
+    report "$agent" "current" "$target"
+    warn_about_other_rule_files "$agent" "$dir"
+    return 0
+  fi
+  report "$agent" "outdated" "$target"
+  diff -u "$target" "$downloaded" || true
+  warn_about_other_rule_files "$agent" "$dir"
+  return 1
+}
+
+install_agent() {
+  local agent=$1
+  local dir=$2
+  local target=$3
+  local downloaded=$4
+  local backup status
 
   if [ -f "$target" ] && cmp -s "$downloaded" "$target"; then
     report "$agent" "unchanged" "$target"
@@ -216,6 +241,26 @@ install_agent() {
   return 1
 }
 
+process_agent() {
+  local mode=$1
+  local agent=$2
+  local source dir target downloaded
+  source=$(source_file "$agent")
+  dir=$(config_dir "$agent")
+  target="$dir/$(target_name "$agent")"
+  downloaded="$WORK_DIR/$source"
+
+  mkdir -p "$(dirname "$downloaded")"
+  if ! download "$agent" "$source" "$downloaded"; then
+    return 1
+  fi
+  if [ "$mode" = "check" ]; then
+    check_agent "$agent" "$dir" "$target" "$downloaded"
+    return
+  fi
+  install_agent "$agent" "$dir" "$target" "$downloaded"
+}
+
 check_agent_name() {
   if is_listed "$1" "$SUPPORTED_AGENTS"; then
     return
@@ -238,6 +283,7 @@ detect_agents() {
 }
 
 main() {
+  local mode="install"
   local requested=""
   local agents agent
   local failures=0
@@ -251,6 +297,10 @@ main() {
         check_agent_name "$2"
         requested="$requested $2"
         shift 2
+        ;;
+      --check)
+        mode="check"
+        shift
         ;;
       -h | --help)
         usage
@@ -277,7 +327,7 @@ main() {
   trap 'rm -rf "$WORK_DIR"' EXIT
 
   for agent in $agents; do
-    if ! install_agent "$agent"; then
+    if ! process_agent "$mode" "$agent"; then
       failures=$((failures + 1))
     fi
   done
