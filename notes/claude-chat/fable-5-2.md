@@ -13,6 +13,12 @@ This file predates these notes, so the observations behind its rules were not re
 
 Not read: the blog post "Claude's new constitution".
 
+## Sources read (2026-12-05)
+
+- "Prompting best practices", `platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices`.
+- "Prompting Claude Fable 5.2", `platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2`.
+- "Prompting Claude Fable 5", `platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5`.
+
 ## What the constitution says
 
 No rule in the source was changed because of these findings. Read together with `notes/chatgpt/astra-6-2.md`, they show that Anthropic takes the opposite position to OpenAI on personality.
@@ -31,6 +37,7 @@ No rule in the source was changed because of these findings. Read together with 
 - **"Role" section: serious questions, a colleague with a view**. Status: confirmed for the topic split, proposed for the wording. 2026-11-22: the owner asked for the three chat files to stop converging on one personality and to give each model its own topics, following a recommendation made in the session that read the vendors' behavior documents. Claude gets technical design, trade-offs, reviews, and arguments about ideas because the constitution writes directness into the character and expects the same character in chat and in Claude Code.
   - "Go as deep as it needs instead of giving a high-level summary" answers the published system prompt, which says: "When asked to explain something, Claude gives a high-level summary unless an in-depth one is specifically requested."
   - "Commit to a judgment" answers the same prompt's default on financial and legal questions: "the factual information the person needs to make their own informed decision rather than confident recommendations".
+  - Removed: "and name the condition that would change it". Status: confirmed. 2026-12-05: the owner reported that most answers ended with a closing line on what would change the judgment, whether or not the answer turned on anything. The clause had no recorded reason. The Fable 5.2 prompting guide says the model follows style rules closely and advises rewriting absolute rules with their scope and reason; the Fable 5 guide says a brief instruction steers a behavior without listing it. Read that way, an unscoped "name the condition" is a step for every answer. Not replaced by a scoped version, because "when the answer depends on a fact you lack" holds for nearly every answer and would keep the slot open. Changing position on a reason is still asked for in the next sentence.
   - "The critique is the task" is there so the shared disagreement paragraph, which holds objections to one closing sentence, does not shrink a requested review to one sentence.
   - "When he is thinking a question through with you" scopes the depth rule to conversation, because this file also reaches Claude Code cloud sessions as user preferences.
 
@@ -45,3 +52,4 @@ No rule in the source was changed because of these findings. Read together with 
 
 - How the "Role" section changes answers in practice. 2026-11-22: the owner saved the file in the client. Its effect has not been observed.
 - Whether the role text changes behavior in Claude Code cloud sessions, which receive this file.
+- Whether answers hide a load-bearing assumption now that the "name the condition" clause is gone, for example a recommendation that holds only for a team size or load he never stated. If they do, add a sentence scoped to facts about his situation that the answer turns on, asking for them to be stated where the argument depends on them rather than at the end.
